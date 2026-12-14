@@ -438,35 +438,6 @@ ul {
   filter: brightness(1.15);
 }
 
-/* Phones: a swipeable strip of full, uncropped photos instead of a grid of
-   tiny square crops. The next photo peeks in to show there is more. */
-@media (max-width: 640px) {
-  .gallery {
-    display: flex;
-    gap: 0.5rem;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .gallery::-webkit-scrollbar {
-    display: none;
-  }
-
-  .gallery a {
-    flex: none;
-    max-width: 85%;
-    scroll-snap-align: start;
-  }
-
-  .gallery img {
-    width: auto;
-    height: 16rem;
-    aspect-ratio: auto;
-  }
-}
-
 .gallery__credit {
   margin-top: 0.5rem;
   font-size: 0.75rem;
