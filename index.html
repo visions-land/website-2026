@@ -61,11 +61,36 @@
                   The prize for this chapter was won by
                   <a href="https://www.numerocromatico.com/">Numero Cromatico</a>
                   with the work <strong>THEY (They Hear, Exchange, Yield)</strong>.
-                  The work will be officially presented during the
+                  The work was officially presented during the
                   <a href="https://www.artdaysnapolicampania.com/">2026 Napoli Art Days</a>
                   at <a href="https://share.google/HvkIn4lfWcZRIzHsh">La Santissima</a>,
                   from Dic. 2nd to Dic. 9th 2026.
                 </p>
+              </div>
+
+              <div class="accordion">
+                <details class="accordion__item">
+                  <summary>See pictures</summary>
+                  <div class="accordion__panel">
+                    <div class="gallery">
+                      <a href="assets/they/they-01.jpg" target="_blank" rel="noopener"><img src="assets/they/they-01-thumb.jpg" alt="THEY by Numero Cromatico at La Santissima, Napoli" loading="lazy" /></a>
+                      <a href="assets/they/they-04.jpg" target="_blank" rel="noopener"><img src="assets/they/they-04-thumb.jpg" alt="THEY by Numero Cromatico at La Santissima, Napoli" loading="lazy" /></a>
+                      <a href="assets/they/they-06.jpg" target="_blank" rel="noopener"><img src="assets/they/they-06-thumb.jpg" alt="THEY by Numero Cromatico at La Santissima, Napoli" loading="lazy" /></a>
+                      <a href="assets/they/they-07.jpg" target="_blank" rel="noopener"><img src="assets/they/they-07-thumb.jpg" alt="THEY by Numero Cromatico at La Santissima, Napoli" loading="lazy" /></a>
+                      <a href="assets/they/they-08.jpg" target="_blank" rel="noopener"><img src="assets/they/they-08-thumb.jpg" alt="THEY by Numero Cromatico at La Santissima, Napoli" loading="lazy" /></a>
+                      <a href="assets/they/they-14.jpg" target="_blank" rel="noopener"><img src="assets/they/they-14-thumb.jpg" alt="THEY by Numero Cromatico at La Santissima, Napoli" loading="lazy" /></a>
+                    </div>
+                    <p class="gallery__credit">Photos © Federica Limone</p>
+                  </div>
+                </details>
+                <details class="accordion__item">
+                  <summary>Press release</summary>
+                  <div class="accordion__panel">
+                    <a href="assets/they/visions-they-press-release.pdf" download>
+                      Download the press release (PDF, Italian)
+                    </a>
+                  </div>
+                </details>
               </div>
 
               <a href="prize.html" class="btn btn--primary btn--block">
@@ -76,5 +101,80 @@
         </main>
       </div>
     </div>
+
+    <dialog class="lightbox" aria-label="Photo viewer">
+      <div class="lightbox__stage">
+        <img class="lightbox__img" alt="" />
+      </div>
+      <button class="lightbox__btn lightbox__close" aria-label="Close">×</button>
+      <button class="lightbox__btn lightbox__prev" aria-label="Previous photo">‹</button>
+      <button class="lightbox__btn lightbox__next" aria-label="Next photo">›</button>
+      <p class="lightbox__credit">Photo © Federica Limone</p>
+    </dialog>
+
+    <script>
+      // Gallery lightbox: thumbnails open in an in-page viewer instead of a new
+      // tab. Click the photo to zoom; arrows/swipe to browse; Esc to close.
+      // Without JS the thumbnails still link to the full images.
+      (function () {
+        var links = Array.prototype.slice.call(document.querySelectorAll(".gallery a"));
+        var box = document.querySelector(".lightbox");
+        if (!links.length || !box || !box.showModal) return;
+        var stage = box.querySelector(".lightbox__stage");
+        var img = box.querySelector(".lightbox__img");
+        var i = 0;
+
+        function show(n) {
+          i = (n + links.length) % links.length;
+          box.classList.remove("is-zoomed");
+          img.src = links[i].href;
+          img.alt = links[i].querySelector("img").alt;
+        }
+
+        links.forEach(function (a, n) {
+          a.addEventListener("click", function (e) {
+            e.preventDefault();
+            show(n);
+            box.showModal();
+          });
+        });
+
+        box.querySelector(".lightbox__close").onclick = function () { box.close(); };
+        box.querySelector(".lightbox__prev").onclick = function () { show(i - 1); };
+        box.querySelector(".lightbox__next").onclick = function () { show(i + 1); };
+
+        // Toggle zoom, centring the scroll on the point that was clicked.
+        img.addEventListener("click", function (e) {
+          var r = img.getBoundingClientRect();
+          var fx = (e.clientX - r.left) / r.width;
+          var fy = (e.clientY - r.top) / r.height;
+          box.classList.toggle("is-zoomed");
+          if (box.classList.contains("is-zoomed")) {
+            stage.scrollLeft = fx * stage.scrollWidth - stage.clientWidth / 2;
+            stage.scrollTop = fy * stage.scrollHeight - stage.clientHeight / 2;
+          }
+        });
+
+        // Clicking the dark area around the photo closes the viewer.
+        stage.addEventListener("click", function (e) {
+          if (e.target === stage) box.close();
+        });
+
+        box.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowLeft") show(i - 1);
+          if (e.key === "ArrowRight") show(i + 1);
+        });
+
+        // Swipe to browse (only when not zoomed, where touch pans instead).
+        var x0 = null;
+        stage.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+        stage.addEventListener("touchend", function (e) {
+          if (x0 === null || box.classList.contains("is-zoomed")) return;
+          var dx = e.changedTouches[0].clientX - x0;
+          if (Math.abs(dx) > 50) show(dx < 0 ? i + 1 : i - 1);
+          x0 = null;
+        });
+      })();
+    </script>
   </body>
 </html>
