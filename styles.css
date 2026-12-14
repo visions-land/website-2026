@@ -412,6 +412,18 @@ ul {
   transform: rotate(180deg);
 }
 
+.accordion__link {
+  display: block;
+  padding-block: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+}
+
+.accordion__link:hover {
+  text-decoration: underline;
+}
+
 .accordion__panel {
   padding-bottom: 1rem;
   font-size: 0.875rem;
