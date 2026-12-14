@@ -438,6 +438,35 @@ ul {
   filter: brightness(1.15);
 }
 
+/* Phones: a swipeable strip of full, uncropped photos instead of a grid of
+   tiny square crops. The next photo peeks in to show there is more. */
+@media (max-width: 640px) {
+  .gallery {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .gallery::-webkit-scrollbar {
+    display: none;
+  }
+
+  .gallery a {
+    flex: none;
+    max-width: 85%;
+    scroll-snap-align: start;
+  }
+
+  .gallery img {
+    width: auto;
+    height: 16rem;
+    aspect-ratio: auto;
+  }
+}
+
 .gallery__credit {
   margin-top: 0.5rem;
   font-size: 0.75rem;
@@ -452,7 +481,7 @@ ul {
   max-height: none;
   padding: 0;
   border: 0;
-  background: rgb(0 0 0 / 0.92);
+  background: #000;
   color: var(--foreground);
 }
 
@@ -487,11 +516,23 @@ ul {
   position: fixed;
   width: 2.75rem;
   height: 2.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border-radius: 999px;
-  background: rgb(0 0 0 / 0.5);
-  font-size: 1.75rem;
+  background: rgb(255 255 255 / 0.15);
+  font-size: 2rem;
   line-height: 1;
+  padding-bottom: 0.2rem;
   transition: background-color 0.15s ease-in-out;
+}
+
+.lightbox__btn:focus {
+  outline: none;
+}
+
+.lightbox__btn:focus-visible {
+  outline: 2px solid var(--ring);
 }
 
 .lightbox__btn:hover {
@@ -511,11 +552,11 @@ ul {
 }
 
 .lightbox__prev {
-  left: 1rem;
+  left: 0.75rem;
 }
 
 .lightbox__next {
-  right: 1rem;
+  right: 0.75rem;
 }
 
 .lightbox__credit {
